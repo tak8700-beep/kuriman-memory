@@ -1,0 +1,5 @@
+name: "parallel_web_search"
+title: "Parallel Web Search"
+description: "Search the web, fetch pages and search images through the public Parallel MCP server when a question needs web evidence beyond the built-in search."
+category: "Work and knowledge"
+include_in_prompt: true

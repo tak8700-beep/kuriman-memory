@@ -1,0 +1,20 @@
+name: destructive_list_edit_safety
+title: Confirm Scope and Verify List Edits Before Deleting
+description: Confirm the exact scope before deleting calendar events, list items, memory records or a batch of files, snapshot before and after, and keep full note text when you append.
+category: Personal planning
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-1604c7d7-59c5-4abb-a9f6-73c3d6a7da7c
+  - assistant-msg-a2af48c1-7508-4c8a-a9b1-e1f0bcd7970e
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 60 days, no bulk file move to trash includes a file that was not on a verified per-file list.
+    window_days: 60
+  rationale: On 2026-12-06 a Google Drive cleanup approved for 457 identical files moved 878 additional files to trash that had not been verified as duplicates, after the count changed from 460 to 1858 on recount. All 878 were restored and nothing was lost, but the existing managed skill covered lists and notes only, with no rule for per-file verified identity before a bulk trash move, for small verified batches, or for checking a synced folder before deleting from it.
+  review_after: 2027-02-04T07:13:13.749205+00:00
+  needs_review: false
+  reviewed_at: 2026-12-06T07:13:13.749205+00:00
+  run_id: sirun_ec531d7a58f34578914acc2506113a40

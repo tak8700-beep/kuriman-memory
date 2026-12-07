@@ -1,0 +1,21 @@
+name: verify_pay_calculation_basis
+title: Verify a Pay or Retirement Calculation Basis
+description: Verify every component of a pay or retirement calculation basis in the source regulation before presenting a figure.
+category: Finance
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-2a50f784-3a2f-9582-b8a3-169d68bec41f
+  - assistant-msg-5b2e4c8e-2c9e-95e9-3220-51a1fca556b6
+  - message:3720c041-9fe4-4d54-aff8-82d6d6c149de
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 60 days, no pay or retirement figure is presented without its verified basis components stated, and no user correction on a calculation basis occurs.
+    window_days: 60
+  needs_review: false
+  rationale: On 2026-12-03 the assistant first presented a retirement allowance of about 15.98 million yen for October 2032 and about 16.19 million yen for March 2033 on a basis of 313,402 yen (assistant-msg-2a50f784-3a2f-9582-b8a3-169d68bec41f), then corrected it the same evening to about 18.72 million yen and about 18.96 million yen after reading regulation article 16-2, which defines the basis as base salary plus the 55,000 yen Life Plan allowance, giving 376,550 yen and a basis of 367,008 yen (assistant-msg-5b2e4c8e-2c9e-95e9-3220-51a1fca556b6). The first answer reached the user with a roughly 2.7 million yen understatement because the payslip figure was taken at face value without reading the definition of the basis. Skill search found no skill covering retirement or salary calculation, and the system financial-planning skill covers budgeting and debt, not verifying a regulation-defined basis. MEMORY.md now records the corrected figures but not the method, so the same omission can recur in future pay, pension or retirement figures for the 57-year-old asset goal. The new skill requires reading the definition article, listing every component against the payslip, and stating the basis with the figure.
+  review_after: 2027-02-02T07:12:21.176866+00:00
+  reviewed_at: 2026-12-04T07:12:21.176866+00:00
+  run_id: sirun_e989bfb2864d4f9c898b18ac211ed566

@@ -1,0 +1,26 @@
+name: google_session_verification
+title: Verify Google Session Before Reporting Sign Out
+description: Check the smartphone browser and try the work there before reporting a shared-browser Google sign-out, when checking Keep, Recorder or other Google services.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-acdf48d8-7c9f-f1c7-76e8-e1e83d9618d8
+  - message:7f36852a-ea5d-4efa-a89c-f23a067b8b90
+  - assistant-msg-88adeb36-425a-1993-6091-30c9d610c168
+  - message:31bfca21-2512-4627-9862-79c2b595c13d
+  - assistant-msg-7a9b044a-5c10-496e-b85e-8b4c8df2fe23
+  - message:d98bd0b2-d190-4e70-8ec3-d18821f72af6
+  - assistant-msg-65f528fd-561f-4279-98db-b62fe86b8b43
+  - assistant-msg-1eff7d4a-974c-7326-701d-36b5e84598b9
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 60 days, no user correction that a Google session was reported signed out when it was still signed in on another browser, and every shared-browser sign-in request states the smartphone browser is still signed in after a phone-browser retry.
+    window_days: 60
+  rationale: The assistant reported Google signed out on 2026-11-12, was corrected, and reported the same false sign-out again on 2026-11-13 for Recorder after retrying three times, until the user showed it was signed in on the smartphone browser. Retries alone did not prevent the repeat, and the two browsers hold separate sessions, so the fix is the phone-browser check, trying the work there, and reporting only a shared-browser sign-in need with the phone still signed in. A MEMORY.md note alone did not prevent the repeat, so a prompt-visible skill carrying this method is needed. Skill search found no existing skill covering shared-browser session verification.
+  needs_review: false
+  review_after: 2027-01-12T07:02:32.526905+00:00
+  reviewed_at: 2026-11-13T07:02:32.526905+00:00
+  run_id: sirun_fb41e67993604392b735662e9c1ac2f9

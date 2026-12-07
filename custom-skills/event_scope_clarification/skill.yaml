@@ -1,0 +1,24 @@
+name: event_scope_clarification
+title: Clarify Event Scope Before Answering
+description: Clarify whether an event question means the user's own calendar or public events and whether it means one-off or ongoing activities before listing anything.
+category: Personal planning
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:494e0dcc-1bba-469d-b23e-3ef3ebdbc544
+  - assistant-msg-c9ae5ff2-f02f-43fb-a3bf-f3fd14adcf09
+  - message:cb9fce9e-44bd-4674-af30-e693f7a82473
+  - message:9485b5ba-580f-440d-8aac-bfcae2869e81
+  - assistant-msg-7fd34b91-d91f-437c-898f-048da1ff9484
+  - message:698d876a-c983-40e4-82e3-53c0f443cf57
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 60 days, ambiguous event questions are clarified or scoped in the first line before listing, with no user correction that an event answer used the wrong scope.
+    window_days: 60
+  needs_review: false
+  rationale: 'On 2026-11-11 the assistant answered an ambiguous weekend-events question from the personal calendar and was corrected, then minutes later answered a Kosai sports and classes question with one-off weekend events and was corrected again. The same default failed twice in one session because no skill tells the agent to clarify mine versus public and one-off versus ongoing before answering. Skill search showed scheduling, place discovery and event tickets do not cover this clarification, so a new narrow skill with include_in_prompt true gives the agent the prompt-visible rule it lacked. Other candidates were rejected: the Google session false alarm self-corrected and is already noted in MEMORY.md, the Spaces removals repeat guidance app creation already states, the Keep task correction duplicates a preference already recorded in MEMORY.md, and the libecity and recorder cron failures need a user action rather than a skill.'
+  review_after: 2027-01-11T06:54:49.191371+00:00
+  reviewed_at: 2026-11-12T06:54:49.191371+00:00
+  run_id: sirun_c48ee021ba094b0c93c246a3b88c4b20

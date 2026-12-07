@@ -1,0 +1,23 @@
+name: discharge_joint_guidance
+title: Discharge Joint Guidance Hospital Meetings
+description: Prepare a discharge joint guidance meeting with the hospital using the correct visit definition and care manager routing.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-5287bd8b-7f51-4727-81c1-a7de6c90663c
+  - assistant-msg-0c66c928-f7da-4bfb-a17b-4a909e55163e
+  - assistant-msg-f387173d-57f9-469a-b07c-38f4611dbd7f
+  - message:499b339e-e3f4-472d-b1ac-b5f8850d6b12
+  - assistant-msg-8a95a1bf-2cf7-4f1a-b9ea-b2778032d44b
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 60 days, discharge-guidance meeting preparation shows no repeat of the two corrected errors and no user correction on the visit definition or on liaison to care manager routing.
+    window_days: 60
+  needs_review: false
+  rationale: 'For the 2026-11-05 hospital meeting the assistant gave two wrong proposals that the user corrected at message:499b339e-e3f4-472d-b1ac-b5f8850d6b12: it described a rehabilitation visit as hospital staff learning community rehabilitation, and it proposed the facility contact the liaison office directly to propose dates. The correct rules are that a rehabilitation visit is the hospital side observing facility rehabilitation before discharge and linking it to a conference, coordination runs from the liaison office to the care manager, direct facility contact bypasses the care manager, and scheduling is the care manager job. The assistant retracted the proposals, but MEMORY.md records only the project pillars and the October 26 case figures, not these routing rules. The project recurs toward a 20 case annual target with even month sharing and a December round, so the same wrong advice is likely to recur without codification. No existing skill covers this workflow by skill search. The new skill records only the reusable method, not the meeting log.'
+  review_after: 2027-01-04T06:56:25.228311+00:00
+  reviewed_at: 2026-11-05T06:56:25.228311+00:00
+  run_id: sirun_db913354e1004678b18bf8e02051cb13
